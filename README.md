@@ -62,3 +62,4 @@ For professional support, custom implementations, or enterprise solutions:
 
 ## License
 MIT License — see `LICENSE` for details.
+
