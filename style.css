@@ -1,0 +1,219 @@
+/* 
+ Hangman Game - HTML5/JS
+ Description: Guess the word one letter at a time before the stickman gets hanged.
+ Support: help@rskworld.in | Phone/WhatsApp: +91 9330539277 | Website: rskworld.in
+ License: MIT (see LICENSE)
+ Live: https://rskworld.in/games/html5-games/hangman/index.php
+ Repo: https://github.com/rskworld/Hangman
+ Reference: https://github.com/rskworld/currency-exchange-api/blob/main/README.md
+*/
+/* Hangman Game Styles */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .game {
+    grid-template-columns: 1fr;
+  }
+}
+
+#hangman-canvas {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+}
+
+.word-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-display {
+  font-size: 28px;
+  letter-spacing: 6px;
+  font-weight: 700;
+}
+
+.wrong-letters {
+  color: #94a3b8;
+  min-height: 24px;
+}
+
+.message {
+  font-size: 18px;
+  font-weight: 600;
+  min-height: 24px;
+}
+
+.keyboard-container {
+  margin-top: 12px;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.key {
+  padding: 10px;
+  background: #1f2937;
+  color: #e5e7eb;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.key:disabled {
+  background: #111827;
+  color: #6b7280;
+  border-color: #374151;
+  cursor: not-allowed;
+}
+
+.ad-slot {
+  display: block;
+  min-height: 90px;
+  background: #0b1220;
+  border-bottom: 1px solid #1f2937;
+  border-top: 1px solid #1f2937;
+  position: sticky;
+}
+
+.ad-top {
+  top: 0;
+  position: sticky;
+  z-index: 20;
+}
+
+.ad-bottom {
+  bottom: 0;
+  position: sticky;
+  z-index: 20;
+}
+
+.ad-slot iframe {
+  width: 100%;
+  height: 100px;
+  border: 0;
+  display: block;
+}
+
+.ad-interstitial {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.ad-interstitial.hidden {
+  display: none;
+}
+
+.ad-dialog {
+  width: min(90vw, 720px);
+  height: min(80vh, 560px);
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #334155;
+}
+
+#ad-iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  background: #000;
+}
+
+#ad-timer {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+#ad-continue-btn,
+#ad-close-btn {
+  margin: 10px;
+  align-self: flex-end;
+}
+
+
